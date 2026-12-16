@@ -1,0 +1,124 @@
+{
+  "app_name": "Mom's Garden Planner",
+  "personality": "8 Hand-Drawn / Journal LIGHT",
+  "personality_one_liner": "A warm, tactile, and personal gardening journal that feels like her own pencil sketches on textured paper.",
+  "color": {
+    "surface": "#F9F6F0",
+    "onSurface": "#2C3525",
+    "surfaceSecondary": "#F0EBE1",
+    "onSurfaceSecondary": "#3A4531",
+    "surfaceTertiary": "#E6DFD3",
+    "onSurfaceTertiary": "#4A5540",
+    "surfaceInverse": "#2C3525",
+    "onSurfaceInverse": "#F9F6F0",
+    "muted": "#7A8570",
+    "brand": "#6B8E4E",
+    "onBrand": "#FFFFFF",
+    "brandPrimary": "#5A7A40",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#C28D75",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#DCE5D2",
+    "onBrandTertiary": "#2C3525",
+    "success": "#5A7A40",
+    "onSuccess": "#FFFFFF",
+    "warning": "#D4A373",
+    "onWarning": "#2C3525",
+    "error": "#B85C5C",
+    "onError": "#FFFFFF",
+    "info": "#7A9E9F",
+    "onInfo": "#FFFFFF",
+    "border": "#E6DFD3",
+    "borderStrong": "#C28D75",
+    "divider": "#E6DFD3",
+    "accentVegetable": "#6B8E4E",
+    "accentHerb": "#8FBC8F",
+    "accentFlower": "#DDA0DD",
+    "accentFruit": "#C28D75",
+    "accentCurcurbit": "#D4A373"
+  },
+  "typography": {
+    "displayFontFamily": "Fraunces",
+    "textFontFamily": "Nunito",
+    "scale": { "sm": 12, "base": 14, "lg": 16, "xl": 20, "2xl": 24 }
+  },
+  "spacing": {
+    "rule": "Use generous, calm spacing. Avoid dense grids. Let elements breathe like a scrapbook.",
+    "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32, "3xl": 48
+  },
+  "radius_tokens": { "sm": 6, "md": 12, "lg": 20, "pill": 999 },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [],
+    "dont's": ["Do not use glassmorphism. It clashes with the tactile, paper-like journal aesthetic."]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Home",
+      "purpose": "Warm greeting ('Best Mom Ever') and a quick overview of this week's tasks.",
+      "states": { "loading": "Centered spinner", "empty": "No tasks this week! Enjoy the garden.", "error": "Failed to load tasks." },
+      "layout": "Hero image of mom gardening with a gradient scrim and greeting text. Below, a stacked list of tasks on paper-like cards with irregular radii."
+    },
+    {
+      "name": "Garden Layout",
+      "purpose": "Interactive 5-box 4x8 ft grid layout for placing plants.",
+      "states": { "loading": "Loading garden boxes...", "empty": "Tap a square to plant your first seed.", "error": "Could not load layout." },
+      "layout": "Overhead view of 5 raised beds. Each bed is a grid of 1ft squares. Tap a square to open a bottom sheet to select a plant. Use plant category accent colors for planted squares."
+    },
+    {
+      "name": "Season Plans",
+      "purpose": "Archive of past seasons (2020, 2023, 2025) and current 2026 plan.",
+      "states": { "loading": "Loading seasons...", "empty": "No past seasons found.", "error": "Failed to load seasons." },
+      "layout": "Scrapbook-style vertical list of years. Each year is a card with a subtle paper texture background."
+    },
+    {
+      "name": "Care Schedule",
+      "purpose": "Timeline of tasks based on frost dates.",
+      "states": { "loading": "Calculating dates...", "empty": "No schedule generated yet.", "error": "Failed to load schedule." },
+      "layout": "Vertical timeline with a central line. Tasks branch off left and right. Use muted colors for past tasks, brand colors for upcoming."
+    },
+    {
+      "name": "Plant Library",
+      "purpose": "Directory of plants with companion and bug info.",
+      "states": { "loading": "Loading plants...", "empty": "No plants in library.", "error": "Failed to load library." },
+      "layout": "2-column grid of plant cards. Each card has a tinted background based on its category (vegetable, herb, etc.) and an illustration or photo."
+    }
+  ],
+  "images": {
+    "hero_greeting": {
+      "url": "https://images.unsplash.com/photo-1728706613021-e447801e1ea6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxtb20lMjBnYXJkZW5pbmclMjBvdXRkb29ycyUyMHZpbnRhZ2UlMjB3YXJtfGVufDB8fHx8MTc5Njc3MDE4MXww&ixlib=rb-4.1.0&q=85",
+      "alt": "Mom gardening outdoors in a warm vintage style"
+    },
+    "raised_beds_overhead": {
+      "url": "https://images.unsplash.com/photo-1788122046396-18eb0a134c16?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwxfHx2ZWdldGFibGUlMjBnYXJkZW4lMjByYWlzZWQlMjBiZWRzJTIwb3ZlcmhlYWR8ZW58MHx8fHwxNzk2NzcwMTgxfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Overhead view of vegetable garden raised beds"
+    },
+    "paper_texture_bg": {
+      "url": "https://images.unsplash.com/photo-1705837863332-7162639852d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwyfHxza2V0Y2hib29rJTIwam91cm5hbCUyMHBhcGVyJTIwdGV4dHVyZSUyMHZpbnRhZ2V8ZW58MHx8fHwxNzk2NzcwMTgxfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Vintage sketchbook journal paper texture"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use the '8 Hand-Drawn / Journal LIGHT' personality. The app should feel like a warm, tactile scrapbook or journal.",
+    "Do NOT use glassmorphism or heavy shadows. Rely on paper-like textures, irregular radii, and earthy colors.",
+    "Implement the interactive garden layout as a 4x8 grid for each of the 5 boxes. Use the custom plant category accent colors (accentVegetable, accentHerb, etc.) to color-code the planted squares.",
+    "Ensure typography uses Fraunces for headings and Nunito for body text. Load these via expo-font from TTF URLs.",
+    "Include a gradient scrim (top to bottom, transparent to surfaceInverse) on the hero image to ensure the 'Best Mom Ever' greeting is readable.",
+    "For the Plant Library, display companion planting and squash bug warnings prominently, as requested in the mom's notes."
+  ]
+}
