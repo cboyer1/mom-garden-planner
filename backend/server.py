@@ -233,28 +233,39 @@ async def chat(body: ChatIn):
                            first=s.first_frost, context=body.context[:4000])
     if convo:
         system += f"\n\nRecent conversation:\n{convo}"
-    llm = LlmChat(api_key=LLM_KEY, session_id=str(uuid.uuid4()), system_message=system).with_model(
-        "anthropic", "claude-sonnet-5-5")
+    genai_client = genai.Client(api_key=GEMINI_API_KEY)
 
     async def gen():
         full = ""
         try:
-            async for ev in llm.stream_message(UserMessage(text=body.message)):
-                if isinstance(ev, TextDelta):
-                    full += ev.content
-                    yield f"data: {json.dumps({'t': ev.content})}\n\n"
-                elif isinstance(ev, StreamDone):
-                    break
+            response = genai_client.models.generate_content_stream(
+                model="gemini-2.5-flash",
+                contents=body.message,
+                config={"system_instruction": system},
+            )
+            for chunk in response:
+                if chunk.text:
+                    full += chunk.text
+                    yield f"data: {json.dumps({'t': chunk.text})}\n\n"
         except Exception as exc:
             logger.exception("chat failed: %s", exc)
             yield f"data: {json.dumps({'error': 'The garden is a little sleepy right now. Try again soon.'})}\n\n"
         if full:
-            await db.chat_messages.insert_one(ChatMsg(id=str(uuid.uuid4()), role="assistant", text=full,
-                                                      created_at=datetime.now(timezone.utc).isoformat()).model_dump())
+            await db.chat_messages.insert_one(
+                ChatMsg(
+                    id=str(uuid.uuid4()),
+                    role="assistant",
+                    text=full,
+                    created_at=datetime.now(timezone.utc).isoformat(),
+                ).model_dump()
+            )
         yield "data: [DONE]\n\n"
 
-    return StreamingResponse(gen(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 app.include_router(api)
