@@ -26,7 +26,8 @@ from seed import PLANS  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")logger = logging.getLogger(__name__)
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+logger = logging.getLogger(__name__)
 
 INDEXES: dict[str, list[IndexModel]] = {
     "plans": [IndexModel([("year", ASCENDING)], name="year", unique=True)],
