@@ -19,14 +19,14 @@ from starlette.middleware.cors import CORSMiddleware
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone  # noqa: E402
+from google import genai  # noqa: E402
+
 
 from seed import PLANS  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
-LLM_KEY = os.environ["EMERGENT_LLM_KEY"]
-logger = logging.getLogger(__name__)
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")logger = logging.getLogger(__name__)
 
 INDEXES: dict[str, list[IndexModel]] = {
     "plans": [IndexModel([("year", ASCENDING)], name="year", unique=True)],
